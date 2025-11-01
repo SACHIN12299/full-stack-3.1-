@@ -1,0 +1,44 @@
+// ProductCard.js
+import React from "react";
+
+function ProductCard({ name, price, inStock }) {
+  return (
+    <div
+      style={{
+        border: "1px solid #ddd",
+        borderRadius: "10px",
+        padding: "16px",
+        width: "250px",
+        margin: "10px",
+        boxShadow: "0px 2px 8px rgba(0,0,0,0.1)",
+      }}
+    >
+      <h2 style={{ color: "#007bff" }}>{name}</h2>
+      <p>💰 Price: ₹{price}</p>
+      <p>
+        {inStock ? (
+          <span style={{ color: "green" }}>✅ In Stock</span>
+        ) : (
+          <span style={{ color: "red" }}>❌ Out of Stock</span>
+        )}
+      </p>
+    </div>
+  );
+}
+
+export default ProductCard;
+// App.js
+import React from "react";
+import ProductCard from "./ProductCard";
+
+function App() {
+  return (
+    <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
+      <ProductCard name="iPhone 15" price={79999} inStock={true} />
+      <ProductCard name="Samsung Galaxy S24" price={69999} inStock={false} />
+      <ProductCard name="OnePlus 12" price={54999} inStock={true} />
+    </div>
+  );
+}
+
+export default App;
